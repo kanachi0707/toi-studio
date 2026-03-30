@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Toi Studio</title>
+  <meta name="description" content="A local studio for turning article text into Toi question flows.">
+  <meta name="theme-color" content="#d9ddd7">
+  <meta name="apple-mobile-web-app-title" content="Toi Studio">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="./image/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="stage-glow" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Toi Content Studio</p>
+        <h1 class="app-title">A quiet room for shaping the next question.</h1>
+      </div>
+      <div class="header-actions">
+        <button class="header-button" type="button" data-action="save-local">Save Draft</button>
+        <button class="header-button header-button-primary" type="button" data-action="generate">Generate</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel panel-compose">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Input</p>
+            <h2 class="panel-title">Article</h2>
+          </div>
+          <p class="panel-note">Paste article text directly. URL fetch is not included in this local MVP.</p>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label">Provider</span>
+            <select id="provider" class="field-input">
+              <option value="ollama">Ollama Local</option>
+              <option value="openai">OpenAI</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Model</span>
+            <input id="model-name" class="field-input" type="text" value="gemma3:12b" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label">Endpoint</span>
+            <input id="endpoint-url" class="field-input" type="text" value="http://localhost:11434/api/chat" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">API Key (OpenAI only)</span>
+            <input id="api-key" class="field-input" type="password" placeholder="sk-..." autocomplete="off">
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label">Article Title</span>
+            <input id="article-title" class="field-input" type="text" placeholder="Title">
+          </label>
+          <label class="field">
+            <span class="field-label">Source URL</span>
+            <input id="article-url" class="field-input" type="url" placeholder="https://...">
+          </label>
+        </div>
+
+        <div class="field-grid">
+          <label class="field">
+            <span class="field-label">Category Hint</span>
+            <select id="article-category" class="field-input">
+              <option value="Society">Society</option>
+              <option value="Politics">Politics</option>
+              <option value="Thought">Thought</option>
+              <option value="Relationships">Relationships</option>
+              <option value="AI">AI</option>
+              <option value="Work">Work</option>
+              <option value="Education">Education</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field-label">Tone</span>
+            <select id="tone" class="field-input">
+              <option value="quiet">Quiet</option>
+              <option value="sharp">Sharp</option>
+              <option value="social">Social</option>
+              <option value="personal">Personal</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Editor Note</span>
+          <textarea id="editor-note" class="field-textarea field-textarea-short" placeholder="What to avoid, what to emphasize, what tone to keep"></textarea>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Article Body</span>
+          <textarea id="article-body" class="field-textarea field-textarea-large" placeholder="Paste the article text here"></textarea>
+        </label>
+
+        <div class="inline-status">
+          <p class="storage-note">Ollama local uses no key by default. API key is only for OpenAI mode.</p>
+          <p id="request-state" class="request-state">Ready</p>
+        </div>
+      </section>
+
+      <section class="panel panel-output">
+        <div class="panel-head">
+          <div>
+            <p class="panel-label">Output</p>
+            <h2 class="panel-title">Toi Draft</h2>
+          </div>
+          <div class="header-actions output-actions">
+            <button class="header-button" type="button" data-action="copy-json">Copy JSON</button>
+            <button class="header-button" type="button" data-action="download-json">Download</button>
+          </div>
+        </div>
+
+        <section class="subpanel">
+          <div class="subpanel-head">
+            <h3 class="subpanel-title">Analysis</h3>
+          </div>
+          <div class="analysis-grid">
+            <article class="analysis-card">
+              <p class="analysis-label">Core Tension</p>
+              <p id="analysis-tension" class="analysis-copy">Not generated yet.</p>
+            </article>
+            <article class="analysis-card">
+              <p class="analysis-label">Why Now</p>
+              <p id="analysis-why" class="analysis-copy">The present urgency of the article appears here.</p>
+            </article>
+            <article class="analysis-card">
+              <p class="analysis-label">Opposing Views</p>
+              <ul id="analysis-views" class="analysis-list">
+                <li>Two opposing views will appear here.</li>
+              </ul>
+            </article>
+            <article class="analysis-card">
+              <p class="analysis-label">Blind Spot</p>
+              <p id="analysis-blind" class="analysis-copy">The overlooked angle appears here.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="subpanel">
+          <div class="subpanel-head">
+            <h3 class="subpanel-title">Question Candidates</h3>
+            <p class="subpanel-note">Click one to use it as the main question.</p>
+          </div>
+          <div id="candidate-list" class="candidate-list"></div>
+        </section>
+
+        <section class="subpanel">
+          <div class="subpanel-head">
+            <h3 class="subpanel-title">Editable Draft</h3>
+          </div>
+
+          <div class="editor-grid">
+            <label class="field">
+              <span class="field-label">ID</span>
+              <input id="draft-id" class="field-input" type="text" placeholder="slug-id">
+            </label>
+            <label class="field">
+              <span class="field-label">Category</span>
+              <input id="draft-category" class="field-input" type="text" placeholder="Category in Japanese if needed">
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Question</span>
+            <textarea id="draft-question" class="field-textarea field-textarea-short" placeholder="Main question"></textarea>
+          </label>
+
+          <div class="editor-grid editor-grid-stack">
+            <label class="field">
+              <span class="field-label">Insight 01</span>
+              <textarea id="draft-insight-1" class="field-textarea field-textarea-short" placeholder="Short thinking fragment"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">Insight 02</span>
+              <textarea id="draft-insight-2" class="field-textarea field-textarea-short" placeholder="A different angle"></textarea>
+            </label>
+            <label class="field">
+              <span class="field-label">Perspective</span>
+              <textarea id="draft-perspective" class="field-textarea field-textarea-short" placeholder="The perspective shift"></textarea>
+            </label>
+          </div>
+
+          <label class="field">
+            <span class="field-label">Note Prompt</span>
+            <textarea id="draft-note-prompt" class="field-textarea field-textarea-short" placeholder="Short reflection trigger"></textarea>
+          </label>
+        </section>
+
+        <section class="subpanel">
+          <div class="subpanel-head">
+            <h3 class="subpanel-title">Export JSON</h3>
+            <button class="header-button" type="button" data-action="copy-snippet">Copy Snippet</button>
+          </div>
+          <pre id="json-preview" class="json-preview"></pre>
+        </section>
+
+        <section class="subpanel">
+          <div class="subpanel-head">
+            <h3 class="subpanel-title">Flow Preview</h3>
+          </div>
+          <div id="flow-preview" class="flow-preview"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <p>Ver.1.00 : 2026.03.29 Created</p>
+      <p>Created by <a href="https://x.com/kanachi0707" target="_blank" rel="noreferrer">@kanachi0707</a></p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>

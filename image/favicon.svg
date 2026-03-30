@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Toi Studio">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f8f3"/>
+      <stop offset="100%" stop-color="#d7ddd7"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <path d="M33 28h62v6H33zm31 14c15.7 0 25 8.7 25 22.2 0 11.4-6.5 18.1-17.9 21.2-7.4 2-9.3 4.5-9.5 10.6v3.1h-8.4v-4c.2-10.1 4.2-14.8 14.2-17.7 8.7-2.5 13-6 13-13.3 0-8.1-5.7-13.6-16.4-13.6-8.6 0-15 3.7-20.6 9.9l-6.4-5c7-8.7 16.1-13.4 26.9-13.4zm-6.1 68.1c3.8 0 6.6 2.8 6.6 6.5s-2.8 6.6-6.6 6.6-6.5-2.9-6.5-6.6 2.8-6.5 6.5-6.5z" fill="#42514b"/>
+</svg>
